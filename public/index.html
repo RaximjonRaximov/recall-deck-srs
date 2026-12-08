@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recall Deck · Spaced Repetition</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="#" data-nav="home">🧠 Recall<b>Deck</b></a>
+    <nav><button data-nav="home" class="on">Decks</button><button data-nav="stats">Stats</button></nav>
+    <div class="streak" id="streak">🔥 0</div>
+  </header>
+
+  <main>
+    <!-- Home -->
+    <section id="v-home" class="view on">
+      <div class="hero"><div><h1>What will you remember today?</h1><p id="today-line">Loading…</p></div>
+        <form id="new-deck" class="inline"><input name="name" placeholder="New deck name" maxlength="80" required /><input type="color" name="color" value="#6366f1" /><button class="btn primary">＋ Create deck</button></form></div>
+      <div id="decks" class="decks"></div>
+    </section>
+
+    <!-- Study -->
+    <section id="v-study" class="view">
+      <div class="study-top"><button class="btn ghost" data-nav="home">← Decks</button><h2 id="s-deck"></h2>
+        <div class="counts"><span class="c-new" id="s-new">0</span><span class="c-learn" id="s-learn">0</span><span class="c-rev" id="s-rev">0</span></div>
+        <label class="mode"><input type="checkbox" id="type-mode" /> Type answer</label></div>
+      <div class="progress"><div id="s-bar"></div></div>
+      <div id="card-zone">
+        <div class="card3d" id="card3d">
+          <div class="face front"><div class="label">QUESTION</div><div class="content" id="c-front"></div></div>
+          <div class="face back"><div class="label">ANSWER</div><div class="content" id="c-back-q"></div><hr /><div class="content ans" id="c-back"></div><div id="c-diff" class="diff"></div></div>
+        </div>
+        <input id="typed" class="typed hidden" placeholder="Type your answer and press Enter…" autocomplete="off" />
+        <div class="actions" id="a-show"><button class="btn primary big" id="btn-show">Show answer <kbd>Space</kbd></button></div>
+        <div class="actions hidden" id="a-grade">
+          <button class="grade again" data-g="1"><b>Again</b><small id="p-again"></small><kbd>1</kbd></button>
+          <button class="grade hard" data-g="3"><b>Hard</b><small id="p-hard"></small><kbd>2</kbd></button>
+          <button class="grade good" data-g="4"><b>Good</b><small id="p-good"></small><kbd>3</kbd></button>
+          <button class="grade easy" data-g="5"><b>Easy</b><small id="p-easy"></small><kbd>4</kbd></button>
+        </div>
+      </div>
+      <div id="done" class="done hidden"><div class="big-emoji">🎉</div><h2>Deck complete for now!</h2><p id="done-text"></p><button class="btn primary" data-nav="home">Back to decks</button></div>
+    </section>
+
+    <!-- Browse -->
+    <section id="v-browse" class="view">
+      <div class="study-top"><button class="btn ghost" data-nav="home">← Decks</button><h2 id="b-deck"></h2>
+        <input id="b-search" placeholder="Search cards…" /><a class="btn" id="b-export">⬇ Export CSV</a><label class="btn" for="b-file">⬆ Import CSV</label><input type="file" id="b-file" accept=".csv,.txt" hidden /></div>
+      <form id="add-card" class="add-card">
+        <textarea name="front" rows="2" placeholder="Front: question, word, or cloze like “The capital of Uzbekistan is {{c1::Tashkent}}”" required></textarea>
+        <textarea name="back" rows="2" placeholder="Back: answer (optional for cloze)"></textarea>
+        <input name="tags" placeholder="tags (space separated)" />
+        <button class="btn primary">＋ Add card</button>
+      </form>
+      <p id="b-msg" class="msg"></p>
+      <table class="cards"><thead><tr><th>Front</th><th>Back</th><th>State</th><th>Interval</th><th>Ease</th><th></th></tr></thead><tbody id="b-rows"></tbody></table>
+    </section>
+
+    <!-- Stats -->
+    <section id="v-stats" class="view">
+      <h1>Your learning</h1>
+      <div class="kpis" id="kpis"></div>
+      <div class="panel"><h3>Study activity · last 26 weeks</h3><canvas id="heat" width="1100" height="170"></canvas></div>
+      <div class="grid2">
+        <div class="panel"><h3>Reviews due · next 14 days</h3><canvas id="forecast" width="540" height="220"></canvas></div>
+        <div class="panel"><h3>Card maturity & answers</h3><canvas id="maturity" width="540" height="220"></canvas></div>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
